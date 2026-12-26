@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Practice Page - Locators</title>
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; margin: 20px; color: #1d2433; }
+  main { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  section { border: 1px solid #c9d1e0; border-radius: 10px; padding: 10px 14px; }
+  h2 { font-size: 16px; margin: 0 0 8px; }
+  input, select, button { font: inherit; padding: 3px 8px; margin: 2px 0; }
+  table { border-collapse: collapse; } td, th { border: 1px solid #c9d1e0; padding: 2px 8px; }
+  iframe { width: 100%; height: 90px; border: 1px dashed #889; }
+  #menu ul { display: none; } #menu:hover ul { display: block; }
+  .box { border: 2px dashed #889; border-radius: 8px; padding: 8px; margin: 4px 0; }
+  #options { display: none; border: 1px solid #889; width: 160px; } #options.open { display: block; }
+  [role=option] { padding: 2px 8px; cursor: pointer; }
+</style>
+</head>
+<body>
+<h1>Practice page</h1>
+<main>
+  <section aria-label="Profile">
+    <h2>Profile</h2>
+    <label for="name">Full name</label><br><input id="name"><br>
+    <input placeholder="Search tools" aria-label="Search tools"><br>
+    <label><input type="checkbox" id="news"> Email me offers</label><br>
+    <label><input type="radio" name="pay" value="cod"> Cash on delivery</label><br>
+    <label for="country">Country</label>
+    <select id="country"><option>India</option><option>Nepal</option><option>Sri Lanka</option></select><br>
+    <label for="notes">Notes</label><br><input id="notes">
+    <p id="key-result">No key pressed</p>
+    <label for="file">Upload a file</label><br><input type="file" id="file">
+    <p id="file-result">No file chosen</p>
+  </section>
+
+  <section aria-label="Shop">
+    <h2>Shop</h2>
+    <img alt="Claw hammer" width="60" height="40"
+         src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='40'%3E%3Crect x='10' y='6' width='40' height='10' fill='%23667'/%3E%3Crect x='26' y='14' width='8' height='24' fill='%23a75'/%3E%3C/svg%3E">
+    <button title="Close banner" type="button">x</button>
+    <p data-test="stock-note">12 items in stock</p>
+    <ul aria-label="Products">
+      <li class="card"><span class="name">Pliers</span> <button type="button">Add to cart</button></li>
+      <li class="card"><span class="name">Hammer</span> <button type="button">Add to cart</button></li>
+      <li class="card"><span class="name">Saw</span> <button type="button" disabled>Add to cart</button></li>
+    </ul>
+    <p data-test="cart-note">Cart is empty</p>
+  </section>
+
+  <section aria-label="Orders">
+    <h2>Orders</h2>
+    <table>
+      <tr><th>Order</th><th>Status</th><th>Action</th></tr>
+      <tr><td>A-101</td><td>Paid</td><td><button type="button">View</button></td></tr>
+      <tr><td>A-102</td><td>Pending</td><td><button type="button">View</button></td></tr>
+    </table>
+    <p data-test="order-note">No order open</p>
+    <h2>Newsletter (in an iframe)</h2>
+    <iframe title="Newsletter" srcdoc="<label>Your email <input></label> <button onclick=&quot;document.querySelector('p').textContent='Thank you'&quot;>Subscribe</button><p></p>"></iframe>
+  </section>
+
+  <section aria-label="Mouse">
+    <h2>Mouse actions</h2>
+    <div class="box" data-test="dbl">Double-click to rename</div>
+    <div id="menu" class="box"><span>Help menu</span><ul><li><a href="help.html" target="_blank">Open help in new tab</a></li></ul></div>
+    <div class="box" draggable="true" id="card">Drag me</div>
+    <div class="box" id="drop">Drop here</div>
+  </section>
+
+  <section aria-label="Dropdown and dialogs">
+    <h2>Custom dropdown</h2>
+    <button type="button" id="size" aria-haspopup="listbox">Choose size</button>
+    <div id="options" role="listbox"><div role="option">Small</div><div role="option">Medium</div><div role="option">Large</div></div>
+    <h2>Dialogs and downloads</h2>
+    <button type="button" id="delete">Delete item</button>
+    <p data-test="delete-note">Item kept</p>
+    <button type="button" id="export">Download report</button>
+  </section>
+
+  <section aria-label="Waiting">
+    <h2>Waiting</h2>
+    <button type="button" id="load">Load offer</button>
+    <p data-test="offer" hidden>10% off today</p>
+    <button type="button" id="pay" disabled>Continue</button>
+    <p data-test="pay-note"></p>
+  </section>
+</main>
+<script>
+  const $ = (s) => document.querySelector(s);
+  const note = (id, text) => { $(`[data-test=${id}]`).textContent = text; };
+  $("#notes").addEventListener("keydown", (e) => { $("#key-result").textContent = "Last key: " + e.key; });
+  $("#file").addEventListener("change", (e) => { $("#file-result").textContent = "Chosen: " + e.target.files[0].name; });
+  document.querySelectorAll(".card button").forEach((b) => b.onclick = () => note("cart-note", "Added " + b.closest("li").querySelector(".name").textContent));
+  document.querySelectorAll("td button").forEach((b) => b.onclick = () => note("order-note", "Viewing " + b.closest("tr").cells[0].textContent));
+  $("[data-test=dbl]").ondblclick = (e) => { e.target.textContent = "Rename mode"; };
+  $("#card").ondragstart = (e) => e.dataTransfer.setData("text/plain", "card");
+  $("#drop").ondragover = (e) => e.preventDefault();
+  $("#drop").ondrop = (e) => { e.preventDefault(); $("#drop").textContent = "Dropped"; };
+  $("#size").onclick = () => $("#options").classList.toggle("open");
+  document.querySelectorAll("[role=option]").forEach((o) => o.onclick = () => { $("#size").textContent = o.textContent; $("#options").classList.remove("open"); });
+  $("#delete").onclick = () => note("delete-note", confirm("Delete this item?") ? "Item deleted" : "Item kept");
+  $("#export").onclick = () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["item,qty\nPliers,2\n"], { type: "text/csv" }));
+    a.download = "report.csv";
+    a.click();
+  };
+  $("#load").onclick = () => {
+    setTimeout(() => { $("[data-test=offer]").hidden = false; $("#pay").disabled = false; }, 2000);
+  };
+  $("#pay").onclick = () => note("pay-note", "Continuing");
+
+  // ?v=2 is a "redesign": new class names, an extra wrapper and a new order. What the user sees stays the same.
+  if (location.search.includes("v=2")) {
+    const list = $("ul[aria-label=Products]");
+    list.append(list.firstElementChild);
+    document.querySelectorAll(".card").forEach((li) => {
+      li.className = "product-tile";
+      const wrap = document.createElement("div");
+      wrap.append(li.querySelector("button"));
+      li.append(wrap);
+    });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "playwright-setup",
+  "version": "1.0.0",
+  "description": "CodeSpot QA Module 4 Chapter 1: Playwright setup and test structure",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "report": "playwright show-report"
+  },
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12"
+  }
+}

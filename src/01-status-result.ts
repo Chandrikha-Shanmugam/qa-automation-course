@@ -1,3 +1,4 @@
+// Exercise 1: pass only for status 200 with data.
 export function testResult(
   statusCode: number,
   hasData: boolean,

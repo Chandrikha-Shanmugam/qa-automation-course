@@ -28,3 +28,23 @@ Never commit .env or real passwords and tokens.
 The one Playwright test (public practice shop, guest only):
 
     npx playwright test
+
+## Continuous integration
+
+`.github/workflows/playwright.yml` runs the Playwright tests on every pull request to `main`.
+Each run keeps the HTML report, and the traces when a test fails, for 14 days.
+
+Run the same tests on your computer:
+
+```bash
+npm ci
+npx playwright install chromium
+npx playwright test
+```
+
+| Manual case | Automated in |
+|---|---|
+| TC-LOGIN-001 | tests/login.spec.ts |
+| TC-SORT-001 | tests/shop.spec.ts |
+| TC-CONT-002 | tests/shop.spec.ts |
+| TC-PROD-003 | tests/product.spec.ts |

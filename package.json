@@ -1,0 +1,19 @@
+{
+  "name": "qa-automation-course",
+  "version": "1.0.0",
+  "description": "QA automation course exercises",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc",
+    "test": "playwright test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}

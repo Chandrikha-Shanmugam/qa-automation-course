@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "target": "es2022",
+    "module": "nodenext",
+    "types": ["node"],
+    "rootDir": ".",
+    "sourceMap": true,
+    "outDir": "dist"
+  },
+  "include": ["src", "lessons"]
+}

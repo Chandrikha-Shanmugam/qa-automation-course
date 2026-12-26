@@ -47,3 +47,4 @@ npx playwright test
 | TC-LOGIN-001 | tests/login.spec.ts |
 | TC-SORT-001 | tests/shop.spec.ts |
 | TC-CONT-002 | tests/shop.spec.ts |
+| TC-PROD-003 | tests/product.spec.ts |

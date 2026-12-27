@@ -1,0 +1,124 @@
+{
+  "info": {
+    "name": "Toolshop capstone checks",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://api.practicesoftwaretesting.com"
+    }
+  ],
+  "item": [
+    {
+      "name": "TC-SRCH-001 search returns matches",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/products/search?q=hammer",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "products",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "hammer"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"something is found\", () => pm.expect(body.total).to.be.above(0));",
+              "pm.test(\"every name mentions hammer\", () => body.data.forEach(p => pm.expect(p.name.toLowerCase()).to.include(\"hammer\")));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-SRCH-002 negative: no match",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/products/search?q=zzzz",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "products",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "zzzz"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"total is 0\", () => pm.expect(body.total).to.equal(0));",
+              "pm.test(\"no products\", () => pm.expect(body.data).to.be.empty);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-SORT-001 price low to high",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/products?sort=price,asc",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "products"
+          ],
+          "query": [
+            {
+              "key": "sort",
+              "value": "price,asc"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+              "const prices = pm.response.json().data.map(p => p.price);",
+              "pm.test(\"there are products\", () => pm.expect(prices.length).to.be.above(1));",
+              "pm.test(\"prices never go down\", () => pm.expect(prices).to.eql([...prices].sort((a, b) => a - b)));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

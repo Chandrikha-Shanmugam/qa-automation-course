@@ -1,0 +1,139 @@
+
+Running 3 tests using 1 worker
+
+  ✘  1 [ui] › tests/ui/cart.spec.ts:6:1 › TC-CART-001 (smoke): add two items to the cart (9.4s)
+  ✘  2 [ui] › tests/ui/cart.spec.ts:18:1 › TC-CART-002 (regression): a changed quantity updates the total (8.8s)
+  ✘  3 [ui] › tests/ui/login.spec.ts:4:1 › TC-LOGIN-001 (negative): both fields empty shows both messages (7.5s)
+
+
+  1) [ui] › tests/ui/cart.spec.ts:6:1 › TC-CART-001 (smoke): add two items to the cart ─────────────
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByTestId('line-price')
+    Expected: "$28.30"
+    Received: "$00.00"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" getByTestId('line-price') with timeout 5000ms
+      - waiting for getByTestId('line-price')
+        14 × locator resolved to <td data-test="line-price" _ngcontent-ng-c1226357352="" class="col-md-2 align-middle">$00.00</td>
+           - unexpected value "$00.00"
+
+
+      12 |   const price = money(await cart.unitPrice.innerText());
+      13 |   const expected = `$${(price * 2).toFixed(2)}`;
+    > 14 |   await expect(cart.lineTotal).toHaveText(expected);
+         |                                ^
+      15 |   await expect(cart.total).toHaveText(expected);
+      16 | });
+      17 |
+        at /private/tmp/claude-501/s/623992389085/scratchpad/qa18/run1/tests/ui/cart.spec.ts:14:32
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../lab/results-buggy/cart-TC-CART-001-smoke-add-two-items-to-the-cart-ui/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../lab/results-buggy/cart-TC-CART-001-smoke-add-two-items-to-the-cart-ui/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../lab/results-buggy/cart-TC-CART-001-smoke-add-two-items-to-the-cart-ui/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../lab/results-buggy/cart-TC-CART-001-smoke-add-two-items-to-the-cart-ui/trace.zip
+    Usage:
+
+        npx playwright show-trace ../lab/results-buggy/cart-TC-CART-001-smoke-add-two-items-to-the-cart-ui/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [ui] › tests/ui/cart.spec.ts:18:1 › TC-CART-002 (regression): a changed quantity updates the total 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByTestId('line-price')
+    Expected: "$42.45"
+    Received: "$00.00"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" getByTestId('line-price') with timeout 5000ms
+      - waiting for getByTestId('line-price')
+        14 × locator resolved to <td data-test="line-price" _ngcontent-ng-c1226357352="" class="col-md-2 align-middle">$00.00</td>
+           - unexpected value "$00.00"
+
+
+      25 |
+      26 |   const expected = `$${(price * 3).toFixed(2)}`;
+    > 27 |   await expect(cart.lineTotal).toHaveText(expected);
+         |                                ^
+      28 |   await expect(cart.total).toHaveText(expected);
+      29 | });
+      30 |
+        at /private/tmp/claude-501/s/623992389085/scratchpad/qa18/run1/tests/ui/cart.spec.ts:27:32
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../lab/results-buggy/cart-TC-CART-002-regressio-feeb8--quantity-updates-the-total-ui/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../lab/results-buggy/cart-TC-CART-002-regressio-feeb8--quantity-updates-the-total-ui/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../lab/results-buggy/cart-TC-CART-002-regressio-feeb8--quantity-updates-the-total-ui/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../lab/results-buggy/cart-TC-CART-002-regressio-feeb8--quantity-updates-the-total-ui/trace.zip
+    Usage:
+
+        npx playwright show-trace ../lab/results-buggy/cart-TC-CART-002-regressio-feeb8--quantity-updates-the-total-ui/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [ui] › tests/ui/login.spec.ts:4:1 › TC-LOGIN-001 (negative): both fields empty shows both messages 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('email-error')
+    Expected substring: "Email is required"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" getByTestId('email-error') with timeout 5000ms
+      - waiting for getByTestId('email-error')
+
+
+       7 |   await login.submit();
+       8 |
+    >  9 |   await expect(login.error("email")).toContainText("Email is required");
+         |                                      ^
+      10 |   await expect(login.error("password")).toContainText("Password is required");
+      11 | });
+      12 |
+        at /private/tmp/claude-501/s/623992389085/scratchpad/qa18/run1/tests/ui/login.spec.ts:9:38
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../lab/results-buggy/login-TC-LOGIN-001-negativ-30df5-s-empty-shows-both-messages-ui/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../lab/results-buggy/login-TC-LOGIN-001-negativ-30df5-s-empty-shows-both-messages-ui/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../lab/results-buggy/login-TC-LOGIN-001-negativ-30df5-s-empty-shows-both-messages-ui/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../lab/results-buggy/login-TC-LOGIN-001-negativ-30df5-s-empty-shows-both-messages-ui/trace.zip
+    Usage:
+
+        npx playwright show-trace ../lab/results-buggy/login-TC-LOGIN-001-negativ-30df5-s-empty-shows-both-messages-ui/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    [ui] › tests/ui/cart.spec.ts:6:1 › TC-CART-001 (smoke): add two items to the cart ──────────────
+    [ui] › tests/ui/cart.spec.ts:18:1 › TC-CART-002 (regression): a changed quantity updates the total 
+    [ui] › tests/ui/login.spec.ts:4:1 › TC-LOGIN-001 (negative): both fields empty shows both messages 

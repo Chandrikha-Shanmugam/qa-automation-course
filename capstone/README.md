@@ -27,7 +27,7 @@ Faulty copy: BASE_URL="https://with-bugs.practicesoftwaretesting.com/#" npx play
 | Three Postman checks and matching API tests | postman/, tests/api/, evidence/newman.txt |
 | Three UI tests and page objects | tests/ui/, pages/ |
 | Trace debugging note | evidence/failure-analysis.md, evidence/html-report-faulty-copy |
-| GitHub repository, pull request, successful workflow | ci/capstone.yml; link added after the run |
+| GitHub repository, pull request, successful workflow | https://github.com/Chandrikha-Shanmugam/qa-automation-course/pull/7 (green run, 6 of 6) |
 
 ## Not tested
 Sign-in, registration, account and admin features; checkout, address and payment; sending a contact message; other browsers and phones; performance, security and accessibility.

@@ -1,0 +1,43 @@
+(node:64090) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+Toolshop capstone checks
+
+→ TC-SRCH-001 search returns matches
+  GET https://api.practicesoftwaretesting.com/products/search?q=hammer [200 OK, 3.45kB, 810ms]
+  ✓  status is 200
+  ✓  something is found
+  ✓  every name mentions hammer
+
+→ TC-SRCH-002 negative: no match
+  GET https://api.practicesoftwaretesting.com/products/search?q=zzzz [200 OK, 482B, 580ms]
+  ✓  status is 200
+  ✓  total is 0
+  ✓  no products
+
+→ TC-SORT-001 price low to high
+  GET https://api.practicesoftwaretesting.com/products?sort=price,asc [200 OK, 5.22kB, 650ms]
+  ✓  status is 200
+  ✓  there are products
+  ✓  prices never go down
+
+┌─────────────────────────┬────────────────────┬────────────────────┐
+│                         │           executed │             failed │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              iterations │                  1 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│                requests │                  3 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│            test-scripts │                  3 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│      prerequest-scripts │                  0 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              assertions │                  9 │                  0 │
+├─────────────────────────┴────────────────────┴────────────────────┤
+│ total run duration: 2.1s                                          │
+├───────────────────────────────────────────────────────────────────┤
+│ total data received: 7.96kB (approx)                              │
+├───────────────────────────────────────────────────────────────────┤
+│ average response time: 680ms [min: 580ms, max: 810ms, s.d.: 96ms] │
+└───────────────────────────────────────────────────────────────────┘

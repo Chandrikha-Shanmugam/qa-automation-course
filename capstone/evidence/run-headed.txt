@@ -1,0 +1,8 @@
+
+Running 3 tests using 1 worker
+
+  ✓  1 [ui] › tests/ui/cart.spec.ts:6:1 › TC-CART-001 (smoke): add two items to the cart (6.7s)
+  ✓  2 [ui] › tests/ui/cart.spec.ts:18:1 › TC-CART-002 (regression): a changed quantity updates the total (8.2s)
+  ✓  3 [ui] › tests/ui/login.spec.ts:4:1 › TC-LOGIN-001 (negative): both fields empty shows both messages (2.6s)
+
+  3 passed (18.6s)

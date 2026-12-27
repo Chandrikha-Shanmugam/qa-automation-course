@@ -1,0 +1,16 @@
+$ node --experimental-transform-types exercises/01-status-result.ts
+pass
+fail
+fail
+$ node --experimental-transform-types exercises/02-login-response.ts
+Token type: bearer
+$ node --experimental-transform-types exercises/03-filter-automate.ts
+[ 'TC-SRCH-001', 'TC-CART-001' ]
+$ node --experimental-transform-types exercises/04-async-result.ts
+{
+  "id": "TC-SRCH-001",
+  "status": "pass",
+  "durationMs": 200
+}
+$ node --experimental-transform-types exercises/05-test-case-class.ts
+TC-CART-001: Add two items to the cart
